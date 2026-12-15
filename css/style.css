@@ -1,96 +1,185 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
 
-*{
+* {
   font-family: 'Poppins', sans-serif;
-  margin:0; padding:0;
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
-  outline: none; border:none;
-  text-transform: capitalize;
-  transition: all .2s linear;
 }
 
-.container{
+body {
+  background: linear-gradient(120deg, #3f4f5c, #516676);
+}
+
+.container {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding:25px;
+  padding: 25px;
   min-height: 100vh;
-  background: linear-gradient(90deg, #516676 60%, #3f4f5c 20.1%);
 }
 
-.container form{
-  padding:20px;
-  width:700px;
+.container form {
+  padding: 28px;
+  width: 100%;
+  max-width: 760px;
   background: #fff;
-  box-shadow: 0 5px 10px rgba(0,0,0,.1);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
 }
 
-.container form .row{
+.form-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form-header h1 {
+  font-size: 32px;
+  color: #2c3e50;
+  letter-spacing: .5px;
+}
+
+.form-header p {
+  color: #666;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.container form .row {
   display: flex;
   flex-wrap: wrap;
-  gap:15px;
+  gap: 20px;
 }
 
-.container form .row .col{
-  flex:1 1 250px;
+.container form .row .col {
+  flex: 1 1 280px;
 }
 
-.container form .row .col .title{
-  font-size: 20px;
-  color:#333;
-  padding-bottom: 5px;
+.container form .row .col .title {
+  font-size: 18px;
+  color: #333;
+  padding-bottom: 6px;
   text-transform: uppercase;
+  border-bottom: 2px solid #27ae60;
 }
 
-.container form .row .col .inputBox{
-  margin:15px 0;
+.inputBox {
+  margin: 14px 0;
 }
 
-.container form .row .col .inputBox span{
-  margin-bottom: 10px;
+.inputBox label {
+  margin-bottom: 6px;
   display: block;
+  font-size: 14px;
+  color: #444;
 }
 
-.container form .row .col .inputBox input{
+.inputBox input {
   width: 100%;
-  border:1px solid #ccc;
-  padding:10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px 14px;
   font-size: 15px;
-  text-transform: none;
 }
 
-.container form .row .col .inputBox input:focus{
-  border:1px solid #000;
+.inputBox input:focus {
+  border-color: #27ae60;
+  outline: 2px solid rgba(39, 174, 96, .25);
 }
 
-.container form .row .col .flex{
+.accepted {
+  padding: 10px 14px;
+  background: #eef7f1;
+  border: 1px solid #bfe3cd;
+  border-radius: 6px;
+  font-size: 15px;
+  color: #1e7a46;
+}
+
+.flex {
   display: flex;
-  gap:15px;
+  gap: 15px;
 }
 
-.container form .row .col .flex .inputBox{
-  margin-top: 5px;
+.flex .inputBox {
+  flex: 1;
 }
 
-.container form .row .col .inputBox img{
-  height: 34px;
-  margin-top: 5px;
-  filter: drop-shadow(0 0 1px #000);
-}
-
-.container form .submit-btn{
+.submit-btn {
   width: 100%;
-  padding:12px;
-  font-size: 17px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 500;
   background: #27ae60;
-  color:#fff;
-  margin-top: 5px;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  margin-top: 10px;
   cursor: pointer;
+  transition: background .2s linear;
 }
 
-.container form .submit-btn:hover{
+.submit-btn:hover:not(:disabled) {
   background: #2ecc71;
 }
+
+.submit-btn:disabled {
+  background: #b9c6bf;
+  cursor: not-allowed;
+}
+
+.submit-btn.secondary {
+  background: #2c3e50;
+}
+
+.submit-btn.secondary:hover {
+  background: #3d566e;
+}
+
+.balance {
+  margin-top: 14px;
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+.status {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #1e7a46;
+  min-height: 20px;
+}
+
+.status.error {
+  color: #c0392b;
+}
+
+.note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #888;
+}
+
+/* Receipt (rendered to PDF, hidden on screen) */
 .receipt-template {
-    display: none;
+  display: none;
+  background: #fff;
+  padding: 30px;
+  width: 600px;
+}
+
+.receipt-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.receipt-details p {
+  margin: 6px 0;
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.receipt-footer {
+  text-align: center;
+  margin-top: 24px;
+  color: #666;
 }
